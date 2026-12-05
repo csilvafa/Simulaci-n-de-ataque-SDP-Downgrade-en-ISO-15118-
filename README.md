@@ -38,5 +38,37 @@ La simulación se ejecutó en una red aislada **Host-Only (`192.168.56.0/24`)** 
    python ev_client.py
    ```
 
+## Resultados obtenidos
+
+### Fase A: Operación legítima protegida (Línea base)
+
+#### 1. Respuesta del servidor (`evse_server.py`)
+<img width="1310" height="50" alt="Salida de evse_server" src="https://github.com/user-attachments/assets/8cb47f7e-c1ca-466b-a8b2-afc482b89ce4" />
+
+> Se confirma que la estación de carga respondió con seguridad `0x00` hacia el puerto `50443`.
+
+#### 2. Captura de tráfico cifrado (`tcpdump`)
+<img width="976" height="346" alt="Captura cifrada de tcpdump" src="https://github.com/user-attachments/assets/8fe8dbd6-0b4b-46ef-aec6-60d7c22c3bd8" />
+
+> Evidencia que, aunque el atacante escuche en modo promiscuo, el cifrado TLS impide leer las credenciales en tránsito.
+
+---
+
+### Fase B: Ejecución del ataque SDP Downgrade
+
+#### 1. Inyección de respuesta degradada (`sdp_downgrade.py`)
+<img width="671" height="51" alt="Salida de sdp_downgrade.py" src="https://github.com/user-attachments/assets/d8cd9fd0-89a2-4361-89af-ef485c783ea2" />
+
+> Evidencia la intercepción de la petición SDP del vehículo y la inyección exitosa de la respuesta falsificada con seguridad degradada (`0x10`) hacia el puerto `50080`.
+
+#### 2. Exposición de credenciales en texto plano (`tcpdump`)
+<img width="1367" height="52" alt="Salida en texto plano de tcpdump" src="https://github.com/user-attachments/assets/e9d41dea-ab7a-4729-8812-c0e684a0cf00" />
+
+> Confirma que el vehículo aceptó la degradación de protocolo y transmitió sus datos sensibles en texto plano a través de la red.
+
+
+
+
+
 ## Autor
 **Catalina Silva Fandiño** – Ingeniería Mecatrónica, Universidad Nacional de Colombia.
