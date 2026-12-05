@@ -24,3 +24,19 @@ La simulación se ejecutó en una red aislada **Host-Only (`192.168.56.0/24`)** 
 1. **En el EVSE (`192.168.56.101`):**
    ```bash
    python3 evse_server.py
+
+2. **En el Atacante (`192.168.56.102`):**
+   ```bash
+   sudo python3 sdp_downgrade.py
+   ```
+   *(Opcional) Para inspeccionar el tráfico en claro:*
+   ```bash
+   sudo tcpdump -i enp0s3 -nn -A "udp port 15118 or tcp port 50443 or tcp port 50080"
+   ```
+3. **En el EV (`192.168.56.1`):**
+   ```bash
+   python ev_client.py
+   ```
+
+## Autor
+**Catalina Silva Fandiño** – Ingeniería Mecatrónica, Universidad Nacional de Colombia.
