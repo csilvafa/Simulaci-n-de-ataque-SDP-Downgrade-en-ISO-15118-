@@ -38,6 +38,9 @@ La simulación se ejecutó en una red aislada **Host-Only (`192.168.56.0/24`)** 
    python ev_client.py
    ```
 
+## Ejecución de ML y Agente de IA:
+https://colab.research.google.com/drive/1hptMaLwzmqau4Nbzkp3_zC2P35VJ_3Jt?usp=sharing
+
 ## Resultados obtenidos
 
 ### Fase A: Operación legítima protegida (Línea base)
